@@ -3,7 +3,11 @@
    Set DB_SERVER, DB_USERNAME, DB_PASSWORD and DB_NAME before running. */
 define('DB_SERVER', getenv('DB_SERVER') ?: 'localhost');
 define('DB_USERNAME', getenv('DB_USERNAME') ?: 'root');
-define('DB_PASSWORD', getenv('DB_PASSWORD') ?: '');
+$db_password = getenv('DB_PASSWORD');
+if ($db_password === false) {
+    die('ERROR: Set the DB_PASSWORD environment variable (it may be empty for a local root login).');
+}
+define('DB_PASSWORD', $db_password);
 define('DB_NAME', getenv('DB_NAME') ?: 'login_system');
  
 /* Attempt to connect to MySQL database */
